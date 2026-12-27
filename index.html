@@ -115,6 +115,10 @@ main{padding-bottom:16px}.foot{margin-top:12px;padding:20px 0}.cols{gap:6px 32px
 #home .card{display:block;border-top-width:1px;padding:10px 12px;min-height:44px}
 .list{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}@media(max-width:600px){.list{grid-template-columns:1fr}}.list a{display:flex;align-items:center;min-height:44px;border-bottom:1px solid var(--line);color:#b30d22;text-decoration:none;font-weight:500}
 @media print{#tinh{display:none!important}}
+.stp{display:block;position:relative}.stp input{padding-right:48px!important}
+.stp span{position:absolute;right:3px;top:7px;bottom:3px;width:40px;display:flex;flex-direction:column;border-radius:5px;overflow:hidden}
+.stp button{flex:1;border:0;padding:0;background:#ececf0;color:#18181d;font-size:10px;line-height:1;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}.stp button:active{background:#db1425;color:#fff}
+@media print{.stp span{display:none}}
 @media print{
   .easybtn,#khac,.flow,.nav2,#de_deep{display:none!important}
   :root{--ground:#fff}
@@ -491,6 +495,27 @@ document.addEventListener('click',e=>{
   e.preventDefault();const id=a.dataset.jump;
   if(tab&&id!=='lien-he')go(null);
   if(id)$(id).scrollIntoView({behavior:'smooth'});else{go(null);scrollTo(0,0)}
+});
+/* mũi tên tăng giảm */
+const bump=(e,dir)=>{
+  const money=e.hasAttribute('data-money'),count=['z_n','b_orders','km_n'].includes(e.id);
+  const v=money?Number(e.value.replace(/\D/g,''))||0:Number(e.value.replace(',','.'))||0;
+  const ref=dir<0?v-1:v,k=!money||count?1:ref<100000?1000:ref<1000000?10000:ref<10000000?100000:1000000;
+  const x=Math.max(0,Math.round((v+dir*k)*100)/100);
+  e.value=money?x.toLocaleString('vi-VN'):String(x).replace('.',',');
+  e.dispatchEvent(new Event('input',{bubbles:true}));
+};
+document.querySelectorAll('input[type=text]').forEach(e=>{
+  const w=document.createElement('span'),c=document.createElement('span');w.className='stp';e.before(w);w.append(e,c);
+  for(const [dir,icon,name] of [[1,'▲','Tăng'],[-1,'▼','Giảm']]){
+    const b=document.createElement('button');b.type='button';b.textContent=icon;b.tabIndex=-1;b.setAttribute('aria-label',name);
+    let t,r;const stop=()=>{clearTimeout(t);clearInterval(r)};
+    b.addEventListener('pointerdown',ev=>{ev.preventDefault();if(ev.button)return;stop();bump(e,dir);t=setTimeout(()=>r=setInterval(()=>bump(e,dir),90),400)});
+    for(const n of ['pointerup','pointerleave','pointercancel'])b.addEventListener(n,stop);
+    b.addEventListener('click',ev=>{ev.preventDefault();if(!ev.detail)bump(e,dir)});
+    c.append(b);
+  }
+  e.addEventListener('keydown',ev=>{if(ev.key==='ArrowUp'||ev.key==='ArrowDown'){ev.preventDefault();bump(e,ev.key==='ArrowUp'?1:-1)}});
 });
 load();go(fromHash());
 if(!tab&&$(location.hash.slice(1)))$(location.hash.slice(1)).scrollIntoView();
