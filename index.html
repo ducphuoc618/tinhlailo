@@ -118,6 +118,12 @@ main{padding-bottom:16px}.foot{margin-top:12px;padding:20px 0}.cols{gap:6px 32px
 .stp{display:block;position:relative}.stp input{padding-right:48px!important}
 .stp span{position:absolute;right:3px;top:7px;bottom:3px;width:40px;display:flex;flex-direction:column;border-radius:5px;overflow:hidden}
 .stp button{flex:1;border:0;padding:0;background:#ececf0;color:#18181d;font-size:10px;line-height:1;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}.stp button:active{background:#db1425;color:#fff}
+@media(max-width:700px){
+.stp input{padding-left:52px!important;padding-right:52px!important;text-align:center;min-height:50px}
+.stp span{left:3px;right:3px;width:auto;flex-direction:row-reverse;justify-content:space-between;pointer-events:none}
+.stp button{flex:0 0 44px;font-size:0;pointer-events:auto;border-radius:6px}.stp button::after{content:"+";font-size:24px}.stp button:last-child::after{content:"−"}
+.two{grid-template-columns:1fr!important}}
+@media screen and (max-width:700px){.tool{grid-template-columns:minmax(0,1fr)!important}.tool>*{min-width:0}.tool table,.tool figure{max-width:100%;display:block;overflow-x:auto}}@media screen and (max-width:360px){.row{flex-wrap:wrap}.row b{white-space:normal;overflow-wrap:anywhere;margin-left:auto}}
 @media print{.stp span{display:none}}
 @media print{
   .easybtn,#khac,.flow,.nav2,#de_deep{display:none!important}
