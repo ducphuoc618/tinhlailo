@@ -139,7 +139,7 @@ main{padding-bottom:16px}.foot{margin-top:12px;padding:20px 0}.cols{gap:6px 32px
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="./" data-home><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#db1425"/><path d="M9 12.5h14M9 19.5h14" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg><span>Tính Lãi Lỗ</span></a>
-<div class="menu"><a href="#cong-cu" data-jump="cong-cu">Công cụ</a><a href="bai-viet/">Bài hướng dẫn</a><a href="#vi-sao" data-jump="vi-sao">Vì sao miễn phí</a><a href="#lien-he" data-jump="lien-he">Liên hệ</a></div></div></header>
+<div class="menu"><a href="#cong-cu" data-jump="cong-cu">Công cụ</a><a href="bai-viet/">Bài hướng dẫn</a><a href="#lien-he" data-jump="lien-he">Liên hệ</a></div></div></header>
 <main>
 <style>
 h1{font-size:30px;margin:0;line-height:1.2}
@@ -165,29 +165,19 @@ td,th{padding:4px 0;border-top:1px dashed var(--line);text-align:right}
 td:first-child,th:first-child{text-align:left}
 .pick{display:none!important}.pick-x{margin:0 0 14px}.pick label{display:flex;justify-content:space-between;gap:8px;font-weight:700}.pick label span{font-weight:400;color:var(--soft)}.pick select{width:100%;margin-top:6px}.pick p{font-size:13px;line-height:1.5;color:var(--soft);margin:8px 0 0}
 </style>
-<h1>Biết lãi lỗ trước khi bỏ tiền</h1>
+<h1>Bộ công cụ tính lãi lỗ</h1>
 <p id="stamp"></p>
-<p class="sub">Nhập số của bạn, kết quả hiện ngay. Khoản nào không tốn thì ghi 0.</p>
-<section id="tinh"><div class="qin">
-<label for="z_c">Giá vốn một món<small>Nguyên liệu, ly, hộp, túi</small><input type="text" inputmode="numeric" data-money id="z_c" autocomplete="off"></label>
-<label for="z_p">Giá bán một món<small>Giá khách trả</small><input type="text" inputmode="numeric" data-money id="z_p" autocomplete="off"></label>
-<label for="z_f">Tiền nhà, điện nước, người làm<small>Mỗi tháng</small><input type="text" inputmode="numeric" data-money id="z_f" autocomplete="off"></label>
-<label for="z_w">Công của bạn<small>Mỗi tháng bạn muốn tự trả cho mình</small><input type="text" inputmode="numeric" data-money id="z_w" autocomplete="off"></label>
-<label for="z_n">Số món bán mỗi ngày<small>Tính bán 30 ngày một tháng</small><input type="text" inputmode="numeric" data-money id="z_n" autocomplete="off"></label>
-</div>
-<div class="qout"><div class="slip" id="o_tinh" aria-live="polite"></div>
-<div class="qbtn"><button type="button" id="z_try" aria-expanded="false">Thử đổi giá</button><button type="button" id="z_clear">Xóa nhập lại</button></div>
-<div id="z_alt" hidden></div></div></section>
-
+<p class="sub">Nhập số của bạn, biết ngay lãi hay lỗ. Miễn phí, không cần đăng ký.</p>
 <button type="button" id="back" hidden>← Tất cả công cụ</button>
 <h2 id="tname" hidden></h2>
+<p id="tdesc" hidden></p>
 <button type="button" id="peek" hidden></button>
 <div id="khac"><span id="cong-cu"></span>
-<div id="home"><h2 class="grp">Trước khi mở</h2><button type="button" class="card" data-t="vm"><b>Vốn mở quán</b></button><button type="button" class="card" data-t="hv"><b>Hòa vốn</b></button><button type="button" class="card" data-t="gb"><b>Giá bán</b></button><h2 class="grp">Bán hàng</h2><button type="button" class="card" data-t="km"><b>Khuyến mãi</b></button><button type="button" class="card" data-t="ps"><b>Phí sàn</b></button><button type="button" class="card" data-t="qc"><b>Quảng cáo</b></button><h2 class="grp">Vận hành</h2><button type="button" class="card" data-t="bl"><b>Lợi nhuận</b></button><button type="button" class="card" data-t="tk"><b>Tồn kho</b></button><button type="button" class="card" data-t="ns"><b>Nhân sự</b></button><h2 class="grp">Thuế</h2><button type="button" class="card" data-t="th"><b>Thuế hộ KD</b></button><button type="button" class="card" data-t="ct"><b>Hộ hay công ty</b></button><button type="button" class="card wide" data-t="lk"><b>Lời khuyên: marketing, sale, lãi lỗ</b></button></div>
+<div id="home"><h2 class="grp">Trước khi mở</h2><button type="button" class="card" data-t="vm"><b>Vốn mở quán</b><span>Cần bao nhiêu tiền để mở và trụ được mấy tháng đầu.</span><em>Dùng ngay →</em></button><button type="button" class="card" data-t="hv"><b>Hòa vốn</b><span>Mỗi tháng bán ít nhất bao nhiêu thì không lỗ.</span><em>Dùng ngay →</em></button><button type="button" class="card" data-t="gb"><b>Giá bán</b><span>Giá thấp nhất nên bán để vẫn còn lãi.</span><em>Dùng ngay →</em></button><h2 class="grp">Bán hàng</h2><button type="button" class="card" data-t="km"><b>Khuyến mãi</b><span>Giảm giá thì phải bán thêm bao nhiêu để lãi như cũ.</span><em>Dùng ngay →</em></button><button type="button" class="card" data-t="ps"><b>Phí sàn</b><span>Bán trên sàn, trừ hết phí còn lại bao nhiêu.</span><em>Dùng ngay →</em></button><button type="button" class="card" data-t="qc"><b>Quảng cáo</b><span>Chi quảng cáo tối đa bao nhiêu thì chưa lỗ.</span><em>Dùng ngay →</em></button><h2 class="grp">Vận hành</h2><button type="button" class="card" data-t="bl"><b>Lợi nhuận</b><span>Một tháng bán hàng, ước tính lãi bao nhiêu.</span><em>Dùng ngay →</em></button><button type="button" class="card" data-t="tk"><b>Tồn kho</b><span>Còn bao nhiêu hàng thì phải nhập thêm.</span><em>Dùng ngay →</em></button><button type="button" class="card" data-t="ns"><b>Nhân sự</b><span>Thuê một người, tổng cộng tốn bao nhiêu.</span><em>Dùng ngay →</em></button><h2 class="grp">Thuế</h2><button type="button" class="card" data-t="th"><b>Thuế hộ KD</b><span>Ước tính thuế phải nộp cả năm.</span><em>Dùng ngay →</em></button><button type="button" class="card" data-t="ct"><b>Hộ hay công ty</b><span>So hai cách làm: hộ kinh doanh và công ty.</span><em>Dùng ngay →</em></button><button type="button" class="card wide" data-t="lk"><b>Lời khuyên: marketing, sale, lãi lỗ</b><span>Mấy điều nên biết về bán hàng và giữ lãi.</span><em>Dùng ngay →</em></button></div>
 </div>
 <div id="more"><button type="button" id="install" hidden>Cài như ứng dụng</button><p id="ios" hidden>Muốn mở như app trên iPhone: trong Safari, bấm nút Chia sẻ rồi chọn "Thêm vào MH chính".</p></div>
 <div id="base"><h3>Mỗi đơn (mỗi khách)</h3><label>Giá bán trung bình<input type="text" inputmode="numeric" data-money id="b_p"></label><div class="two"><label>Nguyên liệu, giá vốn<input type="text" inputmode="numeric" data-money id="b_mat"></label><label>Bao bì, vật tư<input type="text" inputmode="numeric" data-money id="b_pack"></label><label>Giao hàng bạn chịu<input type="text" inputmode="numeric" data-money id="b_ship"></label><label>Phí sàn, hao hụt (%)<input type="text" inputmode="decimal" id="b_fee"></label></div><h3>Mỗi tháng, dù bán được hay không</h3><div class="two"><label>Thuê mặt bằng<input type="text" inputmode="numeric" data-money id="b_rent"></label><label>Lương, bảo hiểm<input type="text" inputmode="numeric" data-money id="b_sal"></label><label>Điện, nước, mạng<input type="text" inputmode="numeric" data-money id="b_util"></label><label>Quảng cáo<input type="text" inputmode="numeric" data-money id="b_mkt"></label><label>Phần mềm, khác<input type="text" inputmode="numeric" data-money id="b_oth"></label><label>Số đơn bạn dự tính bán<input type="text" inputmode="numeric" data-money id="b_orders"></label></div><h3>Vốn</h3><div class="two"><label>Tiền đã bỏ ra mở<input type="text" inputmode="numeric" data-money id="b_cap"></label><label>Thu vốn trong (tháng)<input type="text" inputmode="decimal" id="b_mon" value="24"></label></div><label>Tiền mặt còn lại<input type="text" inputmode="numeric" data-money id="b_cash"></label></div>
-<section class="tool" id="hv" hidden><div><h2>Bán bao nhiêu thì không lỗ?</h2><label>Lãi muốn có mỗi tháng<small>Để 0 nếu chỉ cần biết mức hòa vốn</small><input type="text" inputmode="numeric" data-money id="hv_target"></label><label>Số ngày bán mỗi tháng<input type="text" inputmode="decimal" id="hv_d" value="30"></label></div><div class="slip" id="o_hv" aria-live="polite"></div></section><section class="tool" id="bl" hidden><div><h2>Một tháng lãi thật bao nhiêu?</h2></div><div class="slip" id="o_bl" aria-live="polite"></div></section><section class="tool" id="gb" hidden><div><h2>Giá thấp nhất nên bán?</h2><label>Giá vốn một sản phẩm<input type="text" inputmode="numeric" data-money id="gb_c"></label><label>Gói hàng, giao hàng mỗi đơn<input type="text" inputmode="numeric" data-money id="gb_s"></label><label>Phí sàn và thanh toán (% giá bán)<input type="text" inputmode="decimal" id="gb_fee"></label><label>Quảng cáo (% giá bán)<input type="text" inputmode="decimal" id="gb_ad"></label><label>Hao hụt, đổi trả (% giá bán)<input type="text" inputmode="decimal" id="gb_re"></label><label>Lãi muốn giữ lại (% giá bán)<input type="text" inputmode="decimal" id="gb_m"></label><label>Giá bạn định bán<input type="text" inputmode="numeric" data-money id="gb_p"></label></div><div class="slip" id="o_gb" aria-live="polite"></div></section><section class="tool" id="qc" hidden><div class="sw"><button type="button" data-go="qc" aria-pressed="true">Cần bao nhiêu tiền</button><button type="button" data-go="rc" aria-pressed="false">Có đáng không</button></div><div><h2>Cần bao nhiêu tiền quảng cáo?</h2><label>Số đơn muốn có từ quảng cáo mỗi tháng<input type="text" inputmode="decimal" id="q_n"></label><label>Chi phí một hội thoại (tin nhắn, cuộc gọi)<input type="text" inputmode="numeric" data-money id="q_cost"></label><label>Hội thoại thành kết quả (%)<input type="text" inputmode="decimal" id="q_rate"></label><label>Kết quả thành đơn thật (%)<small>Ví dụ 100 lịch tư vấn thì bao nhiêu người mua</small><input type="text" inputmode="decimal" id="q_close"></label></div><div class="slip" id="o_qc" aria-live="polite"></div></section><section class="tool" id="rc" hidden><div class="sw"><button type="button" data-go="qc" aria-pressed="false">Cần bao nhiêu tiền</button><button type="button" data-go="rc" aria-pressed="true">Có đáng không</button></div><div><h2>Tiền quảng cáo có đáng không?</h2><label>Tiền quảng cáo trong tháng<input type="text" inputmode="numeric" data-money id="r_ad"></label><label>Doanh thu do quảng cáo mang về<input type="text" inputmode="numeric" data-money id="r_rev"></label><label>Số khách mới có được<input type="text" inputmode="decimal" id="r_new"></label><label>Một khách trả mỗi lần<input type="text" inputmode="numeric" data-money id="r_aov"></label><label>Lãi gộp (%)<input type="text" inputmode="decimal" id="r_gm"></label><label>Một khách mua mấy lần một năm<input type="text" inputmode="decimal" id="r_freq"></label><label>Khách ở lại mấy năm<input type="text" inputmode="decimal" id="r_years"></label></div><div class="slip" id="o_rc" aria-live="polite"></div></section><section class="tool" id="tk" hidden><div><h2>Khi nào phải nhập hàng?</h2><label>Bán trung bình mỗi ngày (đơn vị)<input type="text" inputmode="decimal" id="k_avg"></label><label>Ngày bán nhiều nhất<input type="text" inputmode="decimal" id="k_max"></label><label>Đặt hàng bao lâu thì về (ngày)<input type="text" inputmode="decimal" id="k_lead"></label><label>Lần trễ nhất (ngày)<input type="text" inputmode="decimal" id="k_leadmax"></label><label>Đang còn trong kho<input type="text" inputmode="decimal" id="k_stock"></label><label>Giá nhập một đơn vị<input type="text" inputmode="numeric" data-money id="k_cost"></label></div><div class="slip" id="o_tk" aria-live="polite"></div></section><section class="tool" id="ns" hidden><div><h2>Thuê một người tốn bao nhiêu?</h2><label>Lương gross một người / tháng<input type="text" inputmode="numeric" data-money id="n_gross"></label><label>Số người<input type="text" inputmode="decimal" id="n_count"></label><label>Người phụ thuộc của mỗi người<input type="text" inputmode="decimal" id="n_dep" value="0"></label><label>Vùng lương tối thiểu<select id="n_reg"><option value="5700000">Vùng I</option><option value="5080000">Vùng II</option><option value="4450000">Vùng III</option><option value="4040000">Vùng IV</option></select></label><label class="check"><input type="checkbox" id="n_union" checked> Công ty đóng kinh phí công đoàn 2%</label><p class="note">Công ty đóng bảo hiểm theo mức từ 1/2 đến 31/12/2027 (21,3%); trước đó là 21,5%. Công cụ giả định đóng bảo hiểm trên toàn bộ lương gross. Hộ kinh doanh, thử việc, thời vụ có thể khác.</p></div><div class="slip" id="o_ns" aria-live="polite"></div></section><section class="tool" id="th" hidden><div><h2>Hộ kinh doanh đóng thuế bao nhiêu?</h2>
+<section class="tool" id="hv" hidden><div><h2>Bán bao nhiêu thì không lỗ?</h2><label>Lãi muốn có mỗi tháng<small>Để 0 nếu chỉ cần biết mức hòa vốn</small><input type="text" inputmode="numeric" data-money id="hv_target"></label><label>Số ngày bán mỗi tháng<input type="text" inputmode="decimal" id="hv_d" value="30"></label></div><div class="slip" id="o_hv" aria-live="polite"></div></section><section class="tool" id="bl" hidden><div><h2>Một tháng lãi ước tính bao nhiêu?</h2></div><div class="slip" id="o_bl" aria-live="polite"></div></section><section class="tool" id="gb" hidden><div><h2>Giá thấp nhất nên bán?</h2><label>Giá vốn một sản phẩm<input type="text" inputmode="numeric" data-money id="gb_c"></label><label>Gói hàng, giao hàng mỗi đơn<input type="text" inputmode="numeric" data-money id="gb_s"></label><label>Phí sàn và thanh toán (% giá bán)<input type="text" inputmode="decimal" id="gb_fee"></label><label>Quảng cáo (% giá bán)<input type="text" inputmode="decimal" id="gb_ad"></label><label>Hao hụt, đổi trả (% giá bán)<input type="text" inputmode="decimal" id="gb_re"></label><label>Lãi muốn giữ lại (% giá bán)<input type="text" inputmode="decimal" id="gb_m"></label><label>Giá bạn định bán<input type="text" inputmode="numeric" data-money id="gb_p"></label></div><div class="slip" id="o_gb" aria-live="polite"></div></section><section class="tool" id="qc" hidden><div class="sw"><button type="button" data-go="qc" aria-pressed="true">Cần bao nhiêu tiền</button><button type="button" data-go="rc" aria-pressed="false">Có đáng không</button></div><div><h2>Cần bao nhiêu tiền quảng cáo?</h2><label>Số đơn muốn có từ quảng cáo mỗi tháng<input type="text" inputmode="decimal" id="q_n"></label><label>Chi phí một hội thoại (tin nhắn, cuộc gọi)<input type="text" inputmode="numeric" data-money id="q_cost"></label><label>Hội thoại thành kết quả (%)<input type="text" inputmode="decimal" id="q_rate"></label><label>Kết quả thành đơn thật (%)<small>Ví dụ 100 lịch tư vấn thì bao nhiêu người mua</small><input type="text" inputmode="decimal" id="q_close"></label></div><div class="slip" id="o_qc" aria-live="polite"></div></section><section class="tool" id="rc" hidden><div class="sw"><button type="button" data-go="qc" aria-pressed="false">Cần bao nhiêu tiền</button><button type="button" data-go="rc" aria-pressed="true">Có đáng không</button></div><div><h2>Tiền quảng cáo có đáng không?</h2><label>Tiền quảng cáo trong tháng<input type="text" inputmode="numeric" data-money id="r_ad"></label><label>Doanh thu do quảng cáo mang về<input type="text" inputmode="numeric" data-money id="r_rev"></label><label>Số khách mới có được<input type="text" inputmode="decimal" id="r_new"></label><label>Một khách trả mỗi lần<input type="text" inputmode="numeric" data-money id="r_aov"></label><label>Lãi gộp (%)<input type="text" inputmode="decimal" id="r_gm"></label><label>Một khách mua mấy lần một năm<input type="text" inputmode="decimal" id="r_freq"></label><label>Khách ở lại mấy năm<input type="text" inputmode="decimal" id="r_years"></label></div><div class="slip" id="o_rc" aria-live="polite"></div></section><section class="tool" id="tk" hidden><div><h2>Khi nào phải nhập hàng?</h2><label>Bán trung bình mỗi ngày (đơn vị)<input type="text" inputmode="decimal" id="k_avg"></label><label>Ngày bán nhiều nhất<input type="text" inputmode="decimal" id="k_max"></label><label>Đặt hàng bao lâu thì về (ngày)<input type="text" inputmode="decimal" id="k_lead"></label><label>Lần trễ nhất (ngày)<input type="text" inputmode="decimal" id="k_leadmax"></label><label>Đang còn trong kho<input type="text" inputmode="decimal" id="k_stock"></label><label>Giá nhập một đơn vị<input type="text" inputmode="numeric" data-money id="k_cost"></label></div><div class="slip" id="o_tk" aria-live="polite"></div></section><section class="tool" id="ns" hidden><div><h2>Thuê một người tốn bao nhiêu?</h2><label>Lương gross một người / tháng<input type="text" inputmode="numeric" data-money id="n_gross"></label><label>Số người<input type="text" inputmode="decimal" id="n_count"></label><label>Người phụ thuộc của mỗi người<input type="text" inputmode="decimal" id="n_dep" value="0"></label><label>Vùng lương tối thiểu<select id="n_reg"><option value="5700000">Vùng I</option><option value="5080000">Vùng II</option><option value="4450000">Vùng III</option><option value="4040000">Vùng IV</option></select></label><label class="check"><input type="checkbox" id="n_union" checked> Công ty đóng kinh phí công đoàn 2%</label><p class="note">Công ty đóng bảo hiểm theo mức từ 1/2 đến 31/12/2027 (21,3%); trước đó là 21,5%. Công cụ giả định đóng bảo hiểm trên toàn bộ lương gross. Hộ kinh doanh, thử việc, thời vụ có thể khác.</p></div><div class="slip" id="o_ns" aria-live="polite"></div></section><section class="tool" id="th" hidden><div><h2>Hộ kinh doanh đóng thuế bao nhiêu?</h2>
 
 <label>Năm tính thuế<select id="th_y"><option value="2027">2027</option><option value="2026">2026</option></select></label>
 <label>Ngành<select id="th_k"><option value="1">Ăn uống, sản xuất, vận tải</option><option value="0">Bán hàng hóa</option><option value="2">Dịch vụ</option><option value="3">Hoạt động khác</option></select></label>
@@ -200,15 +190,25 @@ td:first-child,th:first-child{text-align:left}
 
 <div id="acts" hidden><button type="button" id="pdf">Lưu PDF / In</button><button type="button" id="copy">Sao chép kết quả</button><button type="button" id="link">Sao chép link</button><button type="button" id="reset">Xóa số đã lưu</button><span id="said" role="status"></span></div>
 </main>
-<div id="below">
-<section class="story" id="vi-sao"><div class="wrap"><div>
-<h2>Miễn phí, không bán khóa học</h2>
-<p>Người mới mở quán, mở shop thường bỏ tiền trước rồi mới biết mình lời hay lỗ. Mình làm Tính Lãi Lỗ để bạn tính được việc đó ngay từ đầu.</p>
-<p>Không đăng ký, không thu phí, không khóa nội dung. Số bạn nhập nằm trên máy của bạn.</p>
-<p class="sign">Nguyễn Võ Đức Phước, người làm trang này</p></div>
-<img src="phuoc.jpg" alt="Nguyễn Võ Đức Phước" width="640" height="720" loading="lazy"></div></section>
-<section class="band"><div class="wrap"><h2>Bài hướng dẫn</h2><div class="list"><a href="bai-viet/gia-von.html">Giá vốn một món: cách cộng cho đủ</a><a href="bai-viet/dinh-gia-ban.html">Định giá bán sao cho còn lãi</a><a href="bai-viet/hoa-von.html">Điểm hòa vốn: mỗi ngày bán bao nhiêu thì không lỗ</a><a href="bai-viet/von-mo-quan.html">Mở quán nhỏ cần bao nhiêu vốn</a><a href="bai-viet/giam-gia.html">Giảm giá 10% thì phải bán thêm bao nhiêu</a><a href="bai-viet/phi-san.html">Bán trên sàn: một đơn còn lại bao nhiêu</a><a href="bai-viet/dong-tien.html">Có lãi mà vẫn hết tiền: vì sao</a><a href="bai-viet/thue-ho-kinh-doanh-2027.html">Thuế hộ kinh doanh năm 2027: tính thế nào</a></div>
-</div></section></div>
+<style>
+/* bố cục lưới */
+body{background:#f8f9fc}.top .wrap,main,.wrap{max-width:1040px}main{padding:40px 16px 56px}
+h1{color:#111827;font-size:30px}.sub{max-width:640px;margin:8px 0 32px}
+#home .grp{display:none}
+#home{grid-template-columns:repeat(3,1fr)!important;gap:24px!important}
+#home .card,#home .card.wide{display:flex!important;flex-direction:column;align-items:flex-start;grid-column:auto!important;border:1px solid #e5e7eb;border-radius:14px;padding:24px;gap:10px;box-shadow:0 1px 3px #0000000f}
+@media(max-width:800px){#home{grid-template-columns:1fr!important;gap:12px!important}#home .card,#home .card.wide{padding:18px}}
+#home .card b{color:#111827;font-size:18px}#home .card span{font-size:14px;color:#626269;line-height:1.6}#home .card em{font-style:normal;font-weight:700;font-size:14px;color:#db1425;margin-top:auto;padding-top:6px}
+#back{border:0;background:none;padding:0;font-weight:400;color:#626269}#tname{font-size:30px;color:#111827}#tdesc{margin:-4px 0 0;color:#626269}
+@media screen{
+.tool{gap:32px}
+.tool>div:not(.sw){background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:24px;box-shadow:0 1px 3px #0000000f}
+.tool>.slip{filter:none;-webkit-mask:none;mask:none}
+.tool:not(#lk)>div:not(.sw)::before{content:"Số liệu của bạn";display:block;font-weight:700;font-size:18px;margin:0 0 14px}
+.tool:not(#lk)>div.slip::before{content:"Kết quả"}
+}
+@media(max-width:700px){.tool{gap:14px}.tool>div:not(.sw){padding:16px}}
+</style>
 <footer class="foot" id="lien-he"><div class="wrap">
 <div class="cols"><div><p class="fbrand"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#db1425"/><path d="M9 12.5h14M9 19.5h14" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg><span>Tính Lãi Lỗ</span></p><p>Bộ công cụ miễn phí để biết lãi lỗ trước khi bỏ tiền.</p>
 <p>Góp ý, báo lỗi: nhắn Zalo <a href="https://zalo.me/0335182186" rel="noopener"><b>0335182186</b></a></p></div>
@@ -299,9 +299,9 @@ bl(){
   const b=B();
   if(b.p<=0||b.n<=0) return need('Nhập giá bán và số đơn dự tính.');
   const gross=b.n*b.m,net=b.profit-b.dep;
-  return slip('Lãi mỗi tháng, trước thuế',d(net),net>0?'good':'bad',
+  return slip('Lãi ước tính mỗi tháng, trước thuế',d(net),net>0?'good':'bad',
     row('Doanh thu',d(b.rev))+row('Trừ chi phí theo đơn',d(b.n*b.v))+row('Lãi gộp',d(gross)+` (${s(b.m/b.p*100)}%)`)+row('Trừ chi phí cố định',d(b.F))+row('Trừ thu hồi vốn',d(b.dep))+row('Biên lãi ròng',s(net/b.rev*100)+'%',net>0?'good':'bad')+(b.direct>0?row('Giá bán cao hơn giá vốn, giao',s((b.p/b.direct-1)*100)+'%'):''),
-    net<=0?'Đang lỗ. Xem tab Hòa vốn để biết còn thiếu bao nhiêu đơn.':net/b.rev<.1?'Có lãi nhưng mỏng, một tháng ế là âm.':'Biên lãi này còn chỗ để chịu được tháng ế.')
+    net<=0?'Đang lỗ. Xem tab Hòa vốn để biết còn thiếu bao nhiêu đơn.':net/b.rev<.1?'Có lãi nhưng mỏng, một tháng ế là âm.':'Biên lãi này còn chỗ để chịu được tháng ế.')+' Chưa tính thuế, hàng hư và khoản phát sinh.'
     +how(`Doanh thu = ${d(b.p)} × ${b.n} = ${d(b.rev)}`,stepsUnit(b),`Lãi gộp = ${d(b.m)} × ${b.n} = ${d(gross)}`,`Lãi = ${d(gross)} − ${d(b.F)} − ${d(b.dep)} = <b>${d(net)}</b>`);
 },
 gb(){
@@ -311,8 +311,8 @@ gb(){
   if(fees+m>=1) return slip('Không có giá nào đạt được','—','bad','','Tổng các khoản phần trăm đã từ 100% trở lên. Giảm phí, quảng cáo hoặc lãi mong muốn.');
   const floor=Math.ceil(base/(1-fees-m)/1000)*1000,profit=p*(1-fees)-base;
   return slip('Giá thấp nhất để đạt mức lãi muốn giữ',d(floor),'',
-    row('Giá bạn định bán',d(p))+row('Phí, quảng cáo, hao hụt',d(p*fees))+row('Giá vốn và gói, giao',d(base))+row('Còn lại mỗi đơn',d(profit),profit>0?'good':'bad'),
-    profit<=0?'Bán giá này là lỗ.':p<floor?'Có lãi nhưng thấp hơn mức bạn muốn giữ.':'Giá này đạt mức lãi bạn muốn. Chưa tính chi phí cố định và thuế.')
+    p?row('Giá bạn định bán',d(p))+row('Phí, quảng cáo, hao hụt',d(p*fees))+row('Giá vốn và gói, giao',d(base))+row('Còn lại mỗi đơn',d(profit),profit>0?'good':'bad'):row('Giá vốn và gói, giao',d(base)),
+    !p?'Nhập giá bạn định bán để xem còn lãi hay lỗ. Chưa tính chi phí cố định và thuế.':profit<=0?'Bán giá này là lỗ.':p<floor?'Có lãi nhưng thấp hơn mức bạn muốn giữ.':'Giá này đạt mức lãi bạn muốn. Chưa tính chi phí cố định và thuế.')
     +how(`Chi phí cứng = ${d(money('gb_c'))} + ${d(money('gb_s'))} = ${d(base)}`,`Phần trăm mất theo giá = ${s(fees*100)}%, lãi muốn giữ ${s(m*100)}%`,`Giá thấp nhất = ${d(base)} ÷ (100% − ${s(fees*100)}% − ${s(m*100)}%) = <b>${d(floor)}</b>`);
 },
 dt(){
@@ -392,10 +392,10 @@ ct(){
   const out=R*to/(1+to),inn=inv*ti/(1+ti),vat=Math.max(0,out-inn);
   const inc=R-out-(C-inn)-acc,exempt=R<=1e9,rate=R<=3e9?.15:R<=50e9?.17:.2,cut=R<=10e9?.7:1;
   const cit=exempt?0:Math.max(0,inc)*rate*cut,co=vat+cit,coLeft=R-C-acc-co,diff=hkLeft-coLeft;
-  return slip('Còn lại nhiều hơn',Math.abs(diff)<1e6?'Gần như nhau':diff>0?'Hộ kinh doanh':'Công ty TNHH','',
+  return slip('Hai kịch bản ước tính, chênh nhau một năm',d(Math.abs(diff)),'',
     row('<b>Hộ kinh doanh</b>: thuế GTGT + TNCN',d(hk))+row('Hộ còn lại',d(hkLeft),hkLeft>0?'good':'bad')
     +row('<b>Công ty</b>: thuế GTGT',d(vat))+row('Công ty: thuế TNDN',d(cit))+row('Công ty: chi phí thêm',d(acc))+row('Công ty còn lại',d(coLeft),coLeft>0?'good':'bad'),
-    (Math.abs(diff)<1e6?'':`Chênh ${d(Math.abs(diff))} một năm. `)+'Thuế chỉ là một phần: còn trách nhiệm pháp lý, khách cần hóa đơn gì, sổ sách ai làm. Hỏi kế toán trước khi chuyển.')
+    'Ước tính cho năm 2027, theo quy định cập nhật ngày 27/12/2026. Chỉ đúng khi công ty khấu trừ được thuế GTGT mua vào và đủ điều kiện miễn, giảm thuế TNDN. Chưa tính trách nhiệm pháp lý và sổ sách. Hỏi kế toán trước khi chuyển.')
     +how(`GTGT công ty = ${d(out)} bán ra − ${d(inn)} mua vào = ${d(vat)}`,`Thu nhập tính thuế = ${d(R-out)} doanh thu chưa thuế − ${d(C-inn)} chi phí − ${d(acc)} = ${d(inc)}`,exempt?'Doanh thu không quá 1 tỷ: công ty được miễn thuế TNDN':`TNDN = thu nhập × ${rate*100}%${cut<1?' × 70% (được giảm 30%)':''} = <b>${d(cit)}</b>`);
 },
 sk(){
@@ -441,19 +441,14 @@ function checks(b){
 const SHARED=['hv','bl'];
 
 let tab=null;
-function quick(){
-  const c=money('z_c'),p=money('z_p'),F=money('z_f')+money('z_w'),n=money('z_n'),m=p-c,many=x=>x.toLocaleString('vi-VN');
-  const g=n*30*m-F,be=m>0?Math.ceil(F/30/m):0;
-  $('o_tinh').innerHTML=!c||!p||!n||$('z_f').value===''||$('z_w').value===''?need('Nhập đủ năm ô.'):slip(g<0?'Mỗi tháng lỗ':'Mỗi tháng lãi',d(Math.abs(g)),g<0?'bad':'good',
-    row('Bán một món còn',d(m))+row('Phải bán ít nhất',m>0?many(be)+' món/ngày':'không hòa vốn được',m>0&&n>=be?'good':'bad'),
-    m<=0?'Giá bán đang thấp hơn hoặc bằng giá vốn. Bán càng nhiều càng lỗ.':n<be?'Còn thiếu '+many(be-n)+' món mỗi ngày mới hòa vốn.':'Chưa tính hàng hư, quảng cáo, thuế, phí sàn và tiền vốn đã bỏ ra.');
-  $('z_alt').innerHTML=!c||!p||!n||$('z_f').value===''||$('z_w').value===''?'':'<p>Nếu vẫn bán '+many(n)+' món mỗi ngày:</p>'+[-10,0,10,20].map(k=>{const q=Math.round(p*(1+k/100)/500)*500,x=n*30*(q-c)-F;return row('Giá '+d(q)+(k?'':' (đang tính)'),(x<0?'lỗ ':'lãi ')+d(Math.abs(x)),x<0?'bad':'good')}).join('');
-}
 const KEY='laithat.v2',fields=()=>document.querySelectorAll('input,select');
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries([...fields()].map(e=>[e.id,e.type==='checkbox'?e.checked:e.value]))))}catch{}};
 const load=()=>{try{for(const [i,v] of Object.entries(JSON.parse(localStorage.getItem(KEY)||'{}'))){const e=$(i);if(e)e[e.type==='checkbox'?'checked':'value']=v}return true}catch{return false}};
 function go(t){
-  tab=t;document.body.classList.toggle('intool',!!t);$('tinh').hidden=!!t;$('home').hidden=!!t;$('more').hidden=!!t;$('back').hidden=!t;$('tname').hidden=!t;$('tname').textContent=t?$(t).querySelector('h2').textContent:'';
+  tab=t;document.body.classList.toggle('intool',!!t);$('home').hidden=!!t;$('more').hidden=!!t;$('back').hidden=!t;$('tname').hidden=!t;$('tname').textContent=t?$(t).querySelector('h2').textContent:'';
+  const card=t&&document.querySelector(`.card[data-t="${t==='rc'?'qc':t}"]`);$('tdesc').hidden=!card;
+  if(card){$('tdesc').textContent=card.querySelector('span').textContent;$('back').textContent='Công cụ / '+card.querySelector('b').textContent}
+  if(SHARED.includes(t))$(t).querySelector(':scope>div:not(.sw):not(.slip)').append($('base'));
   document.querySelectorAll('.tool').forEach(s=>s.hidden=s.id!==t);
   draw();$('acts').hidden=!t;$('said').textContent='';
   const want=t?'#t='+t:'';
@@ -482,14 +477,12 @@ const peek=()=>{
   if(el.hidden)return;
   const a=document.createElement('span'),b=document.createElement('b');a.textContent=big.previousElementSibling.textContent;b.textContent=big.textContent;el.replaceChildren(a,b);
 };
-const draw=()=>{quick();$('base').hidden=!SHARED.includes(tab);if(tab&&calc[tab])$('o_'+tab).innerHTML=calc[tab]();peek()};
+const draw=()=>{$('base').hidden=!SHARED.includes(tab);if(tab&&calc[tab])$('o_'+tab).innerHTML=calc[tab]();peek()};
 addEventListener('scroll',peek,{passive:true});addEventListener('resize',peek);
 $('peek').onclick=()=>$('o_'+tab).scrollIntoView({behavior:'smooth'});
 document.querySelectorAll('.card').forEach(b=>b.onclick=()=>go(b.dataset.t));
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 $('back').onclick=()=>go(null);
-$('z_try').onclick=()=>{const a=$('z_alt');a.hidden=!a.hidden;$('z_try').setAttribute('aria-expanded',!a.hidden)};
-$('z_clear').onclick=()=>{for(const i of ['z_c','z_p','z_f','z_w','z_n'])$(i).value='';draw();save();$('z_c').focus()};
 $('reset').onclick=()=>{if(!confirm('Xóa hết số bạn đã nhập trên máy này?'))return;try{localStorage.removeItem(KEY)}catch{}fields().forEach(e=>{if(e.tagName==='SELECT')e.value=([...e.options].find(o=>o.defaultSelected)||e.options[0]).value;else if(e.type==='checkbox')e.checked=e.defaultChecked;else e.value=e.defaultValue});$('b_mon').value='24';$('hv_d').value='30';draw()};
 document.addEventListener('input',e=>{
   if(e.target.hasAttribute('data-money')){const n=e.target.value.replace(/\D/g,'');e.target.value=n?Number(n).toLocaleString('vi-VN'):''}
@@ -504,7 +497,7 @@ document.addEventListener('click',e=>{
 });
 /* mũi tên tăng giảm */
 const bump=(e,dir)=>{
-  const money=e.hasAttribute('data-money'),count=['z_n','b_orders','km_n'].includes(e.id);
+  const money=e.hasAttribute('data-money'),count=['b_orders','km_n'].includes(e.id);
   const v=money?Number(e.value.replace(/\D/g,''))||0:Number(e.value.replace(',','.'))||0;
   const ref=dir<0?v-1:v,k=!money||count?1:ref<100000?1000:ref<1000000?10000:ref<10000000?100000:1000000;
   const x=Math.max(0,Math.round((v+dir*k)*100)/100);
@@ -533,6 +526,5 @@ $('install').onclick=async()=>{if(!ask)return;ask.prompt();await ask.userChoice;
 addEventListener('appinstalled',()=>$('install').hidden=true);
 if(!standalone&&/iPhone|iPad|iPod/.test(navigator.userAgent))$('ios').hidden=false;
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=Promise.resolve().then(()=>document.querySelectorAll('input,select').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
