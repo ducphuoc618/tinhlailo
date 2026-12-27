@@ -105,6 +105,7 @@ main{padding-bottom:16px}.foot{margin-top:12px;padding:20px 0}.cols{gap:6px 32px
 .nav2{display:flex;gap:8px;margin-top:12px}.nav2 button,#de_deep button{font:inherit;font-weight:700;cursor:pointer;min-height:48px;padding:0 16px;border-radius:10px;border:1px solid #db1425;background:var(--paper);color:#b30d22}#de_next{flex:1;background:#db1425!important;color:#fff!important}#de_next:disabled{opacity:.4;cursor:default}
 #de_deep h3{font-size:16px;margin:18px 0 8px}#de_deep button{display:block;width:100%;margin-bottom:8px;text-align:left}
 .easy.mid #acts{display:none}
+.steps em{display:block;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-style:normal;font-weight:700}.band .lead{margin:0 0 12px}.band .small{margin:10px 0;font-size:13px;color:var(--soft)}.go{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:10px;background:#db1425;color:#fff;font-weight:700;text-decoration:none}
 @media print{
   .easybtn,#khac,.flow,.nav2,#de_deep{display:none!important}
   :root{--ground:#fff}
@@ -173,10 +174,14 @@ td:first-child,th:first-child{text-align:left}
 <div id="acts" hidden><button type="button" id="pdf">Lưu PDF / In</button><button type="button" id="copy">Sao chép kết quả</button><button type="button" id="link">Sao chép link</button><button type="button" id="reset">Xóa số đã lưu</button><span id="said" role="status"></span></div>
 </main>
 <div id="below">
-<section class="band"><div class="wrap"><h2>Dùng thế nào</h2><ol class="steps">
-<li><b>Bấm Bắt đầu tính</b>Không cần biết thuật ngữ. Mỗi màn hình chỉ hỏi vài câu.</li>
-<li><b>Nhập số của bạn</b>Giá vốn, giá bán, tiền nhà, người làm. Kết quả đổi ngay.</li>
-<li><b>Lưu hoặc gửi đi</b>In ra PDF, hoặc sao chép kết quả gửi qua Zalo.</li></ol></div></section>
+<section class="band"><div class="wrap"><h2>Dùng thế nào</h2><p class="lead">Mất vài phút. Chuẩn bị 5 con số: tiền làm ra một món, giá bán, tiền nhà điện nước mỗi tháng, tiền trả người làm, số món bán mỗi ngày.</p><ol class="steps">
+<li><b>Giá vốn</b>Cộng nguyên liệu và ly, hộp, túi của một món.<em>Ví dụ: 10.000đ + 2.000đ = 12.000đ.</em></li>
+<li><b>Giá bán</b>Ghi giá bạn định bán. Chưa biết thì bấm một mức gợi ý.<em>Bán 30.000đ, mỗi món còn 18.000đ.</em></li>
+<li><b>Lãi</b>Ghi tiền nhà, điện nước, người làm và số món bán mỗi ngày.<em>Tốn 13 triệu/tháng, bán 40 món/ngày: lãi 8,6 triệu.</em></li>
+<li><b>Hòa vốn</b>Không nhập gì thêm, trang tự tính.<em>Bán dưới 25 món một ngày là lỗ.</em></li>
+<li><b>Thử đổi</b>Kéo thanh giá bán, giá vốn, số món để xem lãi đổi ra sao.<em>Tăng giá lên 32.000đ mà vẫn bán 40 món: lãi 11 triệu.</em></li>
+<li><b>Giữ lại</b>Xem tờ tính một trang, lưu PDF hoặc sao chép gửi Zalo.<em>Đem đi hỏi người nhà, người góp vốn.</em></li>
+</ol><p class="lead small">Số trong ví dụ là minh họa, tính bán 30 ngày một tháng, chưa trừ thuế, phí sàn, giao hàng, quảng cáo.</p><a class="go" href="#t=de">Bắt đầu tính</a></div></section>
 <section class="story" id="vi-sao"><div class="wrap"><div>
 <h2>Miễn phí, không bán khóa học</h2>
 <p>Người mới mở quán, mở shop thường bỏ tiền trước rồi mới biết mình lời hay lỗ. Mình làm Tính Lãi Lỗ để bạn tính được việc đó ngay từ đầu.</p>
