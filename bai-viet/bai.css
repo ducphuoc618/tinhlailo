@@ -13,3 +13,6 @@ table{width:100%;border-collapse:collapse;font-size:15px;background:#fff}td,th{b
 .foot h3{color:#fff;font-size:15px;margin:8px 0}.cols div>a{display:block;padding:7px 0;text-decoration:none}
 .foot .legal{border-top:1px solid #3a3a42;padding-top:14px;margin:18px 0 0;font-size:12px;color:#a9a9b1}.foot .copy{border-top:1px solid #3a3a42;padding-top:12px;margin:14px 0 0;font-size:12px}
 main{padding-top:8px}.top,.foot{line-height:1.6}.foot p{margin:8px 0}
+.hero{display:block;width:100%;height:auto;border-radius:12px;margin:14px 0}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:520px){.list{grid-template-columns:1fr}}
+.posts{display:block;background:#fff;border:1px solid #dfdfe1;border-radius:12px;overflow:hidden;text-decoration:none;color:#18181d;line-height:1.5}.posts img{display:block;width:100%;height:auto}.posts b{display:block;color:#b30d22;padding:10px 12px 0}.posts span{display:block;font-size:14px;color:#626269;padding:2px 12px 12px}
