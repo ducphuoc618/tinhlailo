@@ -1,6 +1,6 @@
 {
   "name": "Tính Lãi Lỗ", "short_name": "Lãi Lỗ", "lang": "vi",
-  "description": "Hòa vốn, giá bán, dòng tiền và thuế cho người kinh doanh",
+  "description": "Hòa vốn, giá bán và thuế cho người kinh doanh",
   "start_url": "./", "scope": "./", "display": "standalone",
   "background_color": "#f6f7fa", "theme_color": "#db1425",
   "icons": [
